@@ -1,0 +1,404 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Turán number of the one-subdivision of K(3,t) for t at least 16},pdfauthor={Bernardo Quintero},pdfsubject={Extremal graph theory},pdfkeywords={subdivisions, Turan numbers, algebraic graphs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\title{\bfseries The Tur\'an number of the one-subdivision\\of \(K_{3,t}\) for \(t\ge16\)}
+\author{Bernardo Quintero}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the extremal number of the graph obtained by subdividing every edge of \(K_{3,t}\) once has order \(n^{4/3}\) for every fixed \(t\ge16\). This lowers the previously published sufficient threshold of 25. The lower bound comes from a symmetric bipartite graph over finite fields. Specialisation at infinity excludes curves of admissible centres, and a weighted degree count bounds their number by fifteen for each triple of bases in either part. A finite certificate attains fifteen centres with distinct intermediate vertices, showing that this count is sharp for the construction. The least sufficient parameter in the general extremal problem remains open.
+\end{abstract}
+\begin{quote}\small
+\emph{2020 Mathematics Subject Classification.} 05C35, 05B25.\\
+\emph{Keywords.} Turán number, subdivision, algebraic graph, finite field.
+\end{quote}
+\section{The threshold for a subdivided complete bipartite graph}
+Fix three vertices. How many other vertices can reach all three by paths of length two with distinct middle vertices? A uniform bound on this number is enough to exclude a large subdivided complete bipartite graph. We construct \(n\)-vertex graphs with \(\Omega(n^{4/3})\) edges in which the answer is at most fifteen.
+
+Throughout, graphs are finite and simple, and a copy means a subgraph, without an inducedness requirement. The extremal number \(\operatorname{ex}(n,H)\) is the maximum number of edges in an \(n\)-vertex graph containing no copy of \(H\). Write \(K'_{3,t}\) for the graph obtained from the complete bipartite
+graph \(K_{3,t}\) by replacing every edge with a path of length two,
+using a different new vertex on each path.
+
+\begin{theorem}\label{main} For every fixed integer \(t\ge16\),
+\[
+                 {\rm ex}(n,K'_{3,t})=\Theta_t(n^{4/3}).
+\]
+\end{theorem}
+
+Conlon, Lee and Janzer proved the upper bound for \(t\ge3\) and asked
+for the smallest sufficient \(t\) in the more general problem for
+\(K'_{s,t}\) \cite[Theorem~1.8 and Problem~7.3]{CJL}. They used the
+lower bound of Bukh and Conlon \cite[Lemma~1.2]{BC} to obtain the right
+order for all sufficiently large \(t\) \cite[Corollary~1.9]{CJL}. For
+\(s=3\), the rooted tree in that argument has three legs of length
+two, with six edges and four nonroot vertices, giving density \(6/4\). Zhang, Xu and Ge gave an explicit lower
+bound at \(t=30\) \cite{ZXGold} and later at \(t=25\) \cite[Theorem~1.2]{ZXG}.
+We lower this sufficient threshold to 16. The least sufficient value remains open. In particular, the sharpness result below concerns this construction and gives no general obstruction for parameters below 16.
+
+Three original vertices on the small side of a subdivision will be
+called \emph{bases}. Each original vertex on the other side is a \emph{centre}.
+We construct a symmetric incidence graph in which each triple of bases
+has at most fifteen possible centres. Symmetry matters here. Even the
+classical point–line incidence graph of the parabolic quadric \(Q(4,q)\) in odd
+characteristic has a two-centre bound for triads, meaning triples of pairwise noncollinear points \cite[Proposition~4.5]{BHKT}, while triples in its dual can have unboundedly
+many centres. Indeed, in the dual symplectic quadrangle \(W(q)\), take a nondegenerate two-dimensional subspace in the four-dimensional symplectic vector space. Three projective points
+of that subspace have every projective point of its orthogonal complement
+as a centre. Orthogonality makes each joining line totally isotropic, as required in \(W(q)\). Each joining line meets each subspace in just one projective
+point, so these joining lines are all distinct. We need a bound on both sides.
+
+The idea is to look at the equations for a centre near infinity.
+A hypothetical common factor must specialise to a common root of two
+small polynomials. The three base coordinates force that root into the
+ground field. Choosing the field carefully leaves only a configuration
+in which three paths share an intermediate vertex. A degree count then
+bounds the remaining centres.
+
+Section~\ref{graph} defines the graph and reduces the problem to counting centres. Section~\ref{finite} excludes curves of admissible solutions by specialising the equations at infinity. Section~\ref{count} uses the resulting isolation and a degree bound to prove Theorem~\ref{main}. Section~\ref{sharp} gives a finite certificate of sharpness within the construction, and Section~\ref{field} explains the field restrictions.
+
+\section{A symmetric incidence graph}\label{graph}
+
+Let \(q=7^{2m+1}\), where \(m\ge0\) is an integer, and \(k=\mathbb F_q\). Both \(-1\)
+and \(-2\) are nonsquares in \(k\). They are nonsquares in
+\(\mathbb F_7\), and a quadratic extension cannot be contained in an
+extension of odd degree. Put
+\[
+             F(a,t)=a^3t+a^2t^2+at^3.
+\]
+Join \((a,b,c)\) in one copy of \(k^3\) to \((t,p,r)\) in a second
+copy if
+\begin{equation}
+                 b+p=at,\qquad c+r=F(a,t).
+\end{equation}
+This is a graph of the type introduced by Lazebnik and Woldar \cite{LW},
+with the two prescribed polynomials \(at\) and \(F(a,t)\).
+Zhang, Xu and Ge \cite[Construction~3.2]{ZXG} use a single vertex set
+\(S\times\mathbb F_p^2\), restricting the first coordinate, and
+two cubic monomials with the last two coordinates interchanged.
+Here both parts use the full field in each coordinate.
+
+The identity \(F(a,t)=F(t,a)\) shows that interchanging the parts preserves (1). Each vertex has exactly one
+neighbour for each choice of its neighbour's first coordinate. The
+graph thus has \(2q^3\) vertices and \(q^4\) edges.
+
+By this automorphism, it suffices to put the bases in the first copy. Fix three distinct bases \(A_i=(a_i,b_i,c_i)\) in the same part.
+A possible centre \(X=(x,y,z)\) is a vertex in that part, different
+from the bases, that can be joined to them by paths of length two
+using three distinct intermediate vertices. All original vertices of
+a copy of \(K'_{3,t}\) would lie in one part by parity. To exclude
+a copy it suffices to count possible centres for the three bases,
+without imposing any disjointness between paths for \emph{different} centres.
+
+A common neighbour of \(A_i\) and \(X\) forces \(x\ne a_i\), since
+otherwise (1) gives \(X=A_i\). The neighbour's first coordinate
+and the third coordinate of the centre satisfy
+\[
+ t_i=\frac{y-b_i}{x-a_i},\qquad
+ z=c_i+F(x,t_i)-F(a_i,t_i)=:Z_i(x,y).
+\]
+Two distinct vertices in the same part therefore have at most one common neighbour, so the graph contains no four-cycle. In particular the three \(t_i\) must be distinct, by the uniqueness
+of a neighbour of \(X\) with given first coordinate. Explicitly,
+\begin{equation}
+ Z_i=c_i+(x^2+a_i x+a_i^2)(y-b_i)
+       +\frac{x+a_i}{x-a_i}(y-b_i)^2+\frac{(y-b_i)^3}{(x-a_i)^2}.
+\end{equation}
+If two bases agree in \(a_i,b_i\) they differ in \(c_i\), and there
+are no solutions. We exclude this case from now on.
+
+\section{Excluding curves of admissible centres}\label{finite}
+
+Call a triple \((x,y,z)\) admissible if \(x\ne a_i\) for all \(i\) and the parameters \(t_i=(y-b_i)/(x-a_i)\) are pairwise distinct. The next proposition supplies the isolation needed for Bézout's theorem.
+\begin{proposition}\label{isolation}
+For any three distinct bases in one part of the graph, the admissible solutions of the centre equations form a finite set over the algebraic closure of the ground field. Every such solution is isolated in the system obtained by clearing denominators.
+\end{proposition}
+\begin{proof}
+Work over an algebraic closure \(K\) of \(k\). We show that all
+solutions of \(z=Z_i\) with \(x\ne a_i\) and three distinct \(t_i\)
+are isolated, even over \(K\).
+
+First fix a value of \(x\) with \(x\ne a_i\) for all \(i\). For three different \(a_i\)
+the coefficients \(1/(x-a_i)^2\) cannot all coincide. If some
+\(a_i=a_j\), the coefficient of \(y^2\) in \(Z_i-Z_j\) is
+\(-3(b_i-b_j)/(x-a_i)^2\ne0\). In either case the common equations
+have only finitely many \(y\), and \(z\) is determined.
+
+A curve of solutions on which \(x\) varies would give a common
+nonconstant factor of \(Z_1-Z_2,Z_1-Z_3\) as polynomials in \(y\)
+over \(K(x)\). Indeed, in the absence of a common factor a polynomial
+linear combination of the differences equals 1 over \(K(x)\).
+Clearing denominators leaves only finitely many possible \(x\).
+The only common factor that survives the test below parametrises centres whose three paths use the same intermediate vertex. We remove it explicitly before concluding finiteness.
+
+\subsection{Two polynomials at infinity}
+
+Set \(s=1/x\), \(v=y/x^2\), \(G_i=s^4 Z_i(1/s,v/s^2)\). We use
+\(s\) only to test for a common factor over \(K(x)\). The finite
+solutions with \(x=0\), when admissible, are covered by the preceding
+fixed-\(x\) argument and the final count. Define
+\[
+ M(v)=v+v^2+v^3,\qquad Q(v)=1+2v+2v^2,\qquad R(v)=1+2v+3v^2.
+\]
+With \(\eta_i=v-b_i s^2\), formula (2) gives
+\[
+ G_i=c_i s^4+(1+a_i s+a_i^2s^2)\eta_i
+       +\frac{1+a_i s}{1-a_i s}\eta_i^2
+       +\frac{\eta_i^3}{(1-a_i s)^2}.
+\]
+Consequently, coefficient by coefficient in \(v\),
+\begin{equation}
+ G_i=M(v)+s a_i vQ(v)+s^2(a_i^2v-b_i)R(v)+O(s^3).
+\end{equation}
+
+We use Gauss's lemma over the discrete valuation ring \(K[s]_{(s)}\) in the following elementary form. Take
+polynomials in \(v\) whose coefficients are rational functions
+regular at \(s=0\). Suppose that one of them has leading coefficient
+nonzero at \(s=0\). Every monic common divisor over \(K(s)\)
+then has regular coefficients and specialises to a common divisor of
+the same degree. To see this, divide that polynomial by its
+leading coefficient. For a polynomial let its order be the minimum
+order at zero of its coefficients. Orders add under multiplication,
+as is seen by removing powers of \(s\) and reducing modulo \(s\).
+The two monic factors have nonpositive orders summing to zero,
+so both are regular. Division by the regular monic divisor in the
+remaining polynomials preserves regularity as well.
+
+\subsection{Three different first coordinates}
+
+For data \(H_i\) indexed by \(a_i\) write
+\[
+ H[ij]=\frac{H_i-H_j}{a_i-a_j},\qquad
+ H[123]=\frac{H[12]-H[13]}{a_2-a_3}.
+\]
+Put \(B=b[123]\in k\). By (3), the polynomials \(G[12]/s\) and
+\(G[123]/s^2\) have respective specialisations
+\begin{equation}
+                  vQ(v),\qquad (v-B)R(v).
+\end{equation}
+These two differences generate the same ideal as the original pair in \(K(s)[v]\). Their coefficients are regular at zero because the constant term in (3) is independent of \(i\) and the coefficient of \(s\) is linear in \(a_i\). The exact leading coefficient of the first polynomial is
+\[
+\frac{2-(a_1+a_2)s}{(1-a_1s)^2(1-a_2s)^2},
+\]
+so its degree remains three at \(s=0\). Since \(R-Q=v^2\) and \(Q(0)=1\), the two quadratics
+have no common root. Nor can \(B\) be a root of \(Q\), whose
+discriminant \(-4\) is nonsquare in \(k\). This use of \(B\in k\)
+is essential, since we are looking for common factors over \(K(s)\).
+
+Thus the only possible nonconstant monic common divisor in (4) is \(v\), and it
+requires \(B=0\). If the original equations have a common factor,
+it is linear over \(K(s)\), its root \(v(s)\) vanishes at zero,
+and \(b_i=u a_i+l\) for some \(u,l\in k\).
+Along that root write
+\[
+       y=ux+l+e,\qquad d_i=c_i-F(a_i,u),\qquad h_i=x-a_i.
+\]
+Here \(e\in K(x)\) and \(e=O(x)\) at infinity. Substitution in
+(2) and division of the difference by \(a_i-a_j\) give
+\begin{equation}
+ 0=d[ij]+e(x+a_i+a_j+2u)
+       +e^2\frac{2x+3u}{h_i h_j}
+       +e^3\frac{2x-a_i-a_j}{h_i^2 h_j^2}.
+\end{equation}
+The coefficient of \(e\) after factoring \(e\) out of the last
+three terms is \(x+O(1)\). Hence \(e=O(x^{-1})\).
+Subtract (5) for \(12\) and \(13\) and divide by \(a_2-a_3\).
+The result at infinity is
+\[
+              0=d[123]+e+O(e^2/x^2)+O(e^3/x^4).
+\]
+The constant term forces \(d[123]=0\). If \(e\ne0\), division by
+\(e\) now gives \(0=1+O(x^{-3})\), which is impossible. Thus
+\(y=ux+l\) identically. This factor only produces solutions with
+\(t_1=t_2=t_3=u\) for every \(x\ne a_i\). The factor is simple, since \(v\) is a simple root of \(vQ(v)\). Removing it
+from both differences loses no possible centre. The remaining
+polynomials are coprime over \(K(x)\).
+
+\subsection{A repeated first coordinate}
+
+Suppose \(a_1=a_2\ne a_3\). The polynomials
+\[
+          \frac{G_1-G_2}{(b_2-b_1)s^2},\qquad
+          \frac{G_1-G_3}{(a_1-a_3)s}
+\]
+specialise to \(R(v)\) and \(vQ(v)\). They are coprime after
+specialisation and the second retains degree three. There is no
+common factor.
+
+Finally suppose all \(a_i=A\). The \(b_i\) are distinct. Write
+\(C\in k\) for the second divided difference of the \(c_i\)
+with respect to \(b_i\), and \(\sigma=\sum_i b_i\).
+Take the second divided difference of (2) in the \(b_i\). It gives
+\begin{equation}
+      0=C+\frac{x+A}{x-A}+\frac{3y-\sigma}{(x-A)^2}.
+\end{equation}
+In particular a common root would have \(y\) a quadratic or lower
+degree polynomial in \(x\), with coefficient \(w=-(C+1)/3\in k\)
+at \(x^2\). Equation (3) for the first pair, after division by
+\((b_2-b_1)s^2\), would require \(R(w)=0\). But \(R\) has
+discriminant \(-8\), also nonsquare in \(k\). This explains the
+second field condition.
+
+We have proved finiteness on the open set defined by \(x\ne a_i\)
+and pairwise distinct \(t_i\). Since these conditions are open,
+every such solution is isolated in the full cleared system. In
+particular a component on which two intermediaries agree cannot
+pass through one of the solutions being counted.
+\end{proof}
+
+\section{Counting the isolated solutions}\label{count}
+
+\begin{proposition}\label{fifteen}
+Every triple of distinct bases in either part has at most fifteen possible centres.
+\end{proposition}
+\begin{proof}
+The three polynomials
+\begin{equation}
+ \begin{split}
+ P_i={}&(x-a_i)^2(z-c_i)
+ -(x-a_i)^2(x^2+a_i x+a_i^2)(y-b_i)\\
+ &\quad -(x^2-a_i^2)(y-b_i)^2-(y-b_i)^3
+ \end{split}
+\end{equation}
+vanish at every possible centre. Give \(x,y,z\) weights \(1,2,4\).
+The parts of weights six and five in (7) are
+\[
+       x^2z-x^4y-x^2y^2-y^3,\qquad a_i(-2xz+x^3y),
+\]
+respectively.
+For three distinct \(a_i\), take \(P_1,P[12],P[123]\).
+For a repeated pair take \(P_1\), a difference involving the third
+index, and the difference for the repeated pair. If all \(a_i\)
+agree, use \(P_1\) and any two independent differences.
+In each case this is an invertible change of equations, with
+weighted degrees bounded by \(6,5,4\), respectively.
+
+Here is the short passage to ordinary Bézout. Choose \(\gamma,\delta\)
+in the infinite field \(K\) avoiding respectively the second and third
+coordinates of the finitely many admissible solutions over \(K\). Replace
+\(y=Y^2+\gamma\), \(z=W^4+\delta\). Each centre has eight distinct
+preimages because the characteristic is seven. They are isolated,
+since the inverse image of our open set contains only finitely many
+solutions. The ordinary total degrees are at most \(6,5,4\).
+The affine Bézout bound for the sum of the degrees of the irreducible
+components \cite[Theorem~1.1]{LR} bounds the number of isolated solutions
+by \(6\cdot5\cdot4=120\), even in the presence of components of
+positive dimension. Thus there are at most \(120/8=15\) possible
+centres.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A copy of \(K'_{3,16}\) would require sixteen centres for the same three bases, contradicting Proposition~\ref{fifteen}. For every integer \(n\ge686\), take the largest \(q=7^{2m+1}\) with \(2q^3\le n\) and add
+isolated vertices. Successive values of \(q\) differ by a factor
+of 49, so maximality gives \(2(49q)^3>n\) and hence
+\[
+q^4>49^{-4}2^{-4/3}n^{4/3}.
+\]
+The graph is \(K'_{3,t}\)-free for every \(t\ge16\). Together with the upper bound of Conlon, Lee and Janzer, this proves Theorem~\ref{main}.
+\end{proof}
+
+\section{Sharpness within the construction}\label{sharp}
+
+The bound of Proposition~\ref{fifteen} is attained even with all 45 intermediaries distinct. The
+following small finite certificate concerns only sharpness for this
+construction. It plays no role in the asymptotic proof.
+
+A digit string denotes coefficients in \emph{increasing} degree order
+over \(\mathbb F_7\), constant term first. Use the following data.
+
+\begin{verbatim}
+f   1650063442505111
+y   114411312636211
+z   210223535240664
+t1  312343201314542
+t2  655622640024414
+t3  055362136516035
+\end{verbatim}
+
+Let \(\xi\) be the residue of the indeterminate \(T\) modulo \(f(T)\). In this section, evaluate the printed polynomials at \(\xi\) and write \(x=\xi\) when checking the coordinate identities.
+All assertions below can be checked by multiplication and reduction of polynomials modulo \(f\). First, \(f\) has no root in \(\mathbb F_7\),
+and \(x^{7^j}=x\) for \(j=15\) but not for \(j=3,5\). The first congruence says that \(f(T)\) divides \(T^{7^{15}}-T\). Thus \(f\) is
+squarefree with irreducible factor degrees among \(3,5,15\).
+Without a factor of degree 15, the only partitions using these
+degrees are five threes or three fives. The tests at 3 and 5
+exclude both, so the quotient is a field.
+
+For the bases
+\[
+           (4,1,1),\quad (6,6,3),\quad (5,6,6),
+\]
+the three pairs of identities
+\[
+ (x-a_i)t_i=y-b_i,\qquad F(x,t_i)-F(a_i,t_i)=z-c_i
+\]
+hold modulo \(f\). For each \(i\), the orbit under seventh powers of
+\((t_i,a_i t_i-b_i,F(a_i,t_i)-c_i)\) has size 15, and the three
+orbits are disjoint. The accompanying program \texttt{checks/sixteen.py} reads the six strings from the source of this article and verifies these assertions. Conjugating the centre \((x,y,z)\) gives fifteen
+distinct centres for the \emph{same} bases. Their first coordinates have degree fifteen over \(\mathbb F_7\), so none is a base. The intermediaries lie in the opposite part. Hence the graph contains
+\(K'_{3,15}\) for \(q=7^{15}\), and by field inclusion also for every
+\(q=7^{15h}\) with \(h\) odd. The obstruction concerns this particular construction.
+
+\section{Why the field restrictions matter}\label{field}
+
+The condition that \(-1\) be a nonsquare has a geometric explanation. Over a field of odd characteristic where \(-1\) is a square, the discriminant of \(Q(v)=1+2v+2v^2\) is a square, so \(Q\) has a root in the field.
+\begin{proposition}\label{clique}
+Let \(k\) be a finite field of odd characteristic in which \(-1\) is a square, put \(q=|k|\), and choose a root \(\beta\in k\) of \(1+2v+2v^2\). Write \(M(v)=v+v^2+v^3\). In the graph defined by (1) over \(k\), the \(q\) vertices
+\[
+ U_a=(a,\beta a^2,M(\beta)a^4),\qquad a\in k,
+\]
+are the branch vertices of a subdivision of \(K_q\) in which every edge is subdivided once.
+\end{proposition}
+\begin{proof}
+Since \(Q(0)=1\), we have \(\beta\ne0\). For distinct \(a,x\in k\), put \(S=a+x\) and \(P=ax\). The middle vertex joining \(U_a\) and \(U_x\) has first two coordinates
+\[
+ t=\beta S,\qquad p=\beta P.
+\]
+Its third coordinate is \(r=F(a,\beta S)-M(\beta)a^4\). This is also the value obtained from \(x\), because direct expansion gives
+\[
+\begin{split}
+ &F(x,\beta(x+a))-F(a,\beta(x+a))
+       -M(\beta)(x^4-a^4)\\
+ &\hspace{2em}=\beta xa(x^2-a^2)Q(\beta)=0.
+\end{split}
+\]
+Thus it is adjacent to both branch vertices. If two middle vertices coincide, their first two coordinates give the same \(S\) and \(P\). The unordered pair of endpoints is then the root set of \(T^2-ST+P\), so the two pairs coincide. All middle vertices are distinct and lie in the opposite part, proving the assertion.
+\end{proof}
+In particular, the graph contains \(K'_{3,q-3}\) whenever \(q\ge6\). Over fields of characteristic seven, \(2=3^2\), so the conditions that \(-1\) and \(-2\) be nonsquares coincide and hold exactly for odd extension degrees. Every even extension contains the subdivided clique of Proposition~\ref{clique}. Thus the parity restriction is a property of this construction.
+
+The condition on \(-2\) has real content if one uses every vertex
+of the graph. For example, over \(\mathbb F_{67}\), \(-1\) is
+a nonsquare whereas \(-2\) is a square. Choose \(C\) with \(C^2=-2\) and put \(w=-(1+C)/3\).
+Take the three bases \((0,b,Cb^2)\) for \(b^3=1\). For every
+\(x\ne0\) the vertex
+\[
+                   (x,wx^2,M(w)x^4-x^{-2})
+\]
+is a centre. Indeed (2) reduces to this third coordinate because
+\(R(w)=0\), \(C+1+3w=0\) and \(b^3=1\). The intermediaries are
+\((wx-b/x,-b,-Cb^2)\). For each \(b\) and each fixed value of
+\(wx-b/x\) there are at most two possible \(x\), so each centre
+conflicts with at most three others. Greedily taking a centre and
+removing it and its conflicts gives at least \(\lceil66/4\rceil=17\)
+mutually compatible centres. Thus a condition on \(-1\) alone
+would not suffice.
+
+\section*{AI assistance}
+AI assisted with mathematical exploration, verification and exposition. The author is responsible for the paper. The proof of Theorem~\ref{main} does not depend on the finite computations in Section~\ref{sharp}. The argument has not been formalised in a proof assistant.
+\begin{thebibliography}{9}
+\bibitem{CJL} D. Conlon, J. Lee and O. Janzer, More on the extremal number of subdivisions, \emph{Combinatorica} \textbf{41} (2021), 465--494. \printdoi{10.1007/s00493-020-4202-1}. Numbering follows \arxiv{1903.10631v2}.
+\bibitem{ZXG} T. Zhang, Z. Xu and G. Ge, A polynomial resultant approach to algebraic constructions of extremal graphs, \emph{Sci. China Math.} \textbf{68} (2025), 485--506. \printdoi{10.1007/s11425-022-2248-9}. \arxiv{2109.15148v3}.
+\bibitem{BHKT} D. Bartoli, T. H\'eger, G. Kiss and M. Tak\'ats, On the metric dimension of affine planes, biaffine planes and generalized quadrangles, \emph{Australas. J. Combin.} \textbf{72} (2018), 226--248. \arxiv{1706.06583v1}.
+\bibitem{LR} G. Lachaud and R. Rolland, On the number of points of algebraic sets over finite fields, \emph{J. Pure Appl. Algebra} \textbf{219} (2015), 5117--5136. \printdoi{10.1016/j.jpaa.2015.05.008}. \arxiv{1405.3027v2}.
+\bibitem{BC} B. Bukh and D. Conlon, Rational exponents in extremal graph theory, \emph{J. Eur. Math. Soc.} \textbf{20} (2018), 1747--1757. \printdoi{10.4171/JEMS/798}.
+\bibitem{ZXGold} T. Zhang, Z. Xu and G. Ge, On the Turán number of 1-subdivision of \(K_{3,t}\), preprint (2020). \arxiv{2002.06795}.
+\bibitem{LW} F. Lazebnik and A. J. Woldar, General properties of some families of graphs defined by systems of equations, \emph{J. Graph Theory} \textbf{38} (2001), 65--86. \printdoi{10.1002/jgt.1024}.
+\end{thebibliography}
+\end{document}

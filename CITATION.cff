@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using its results."
+type: software
+title: "The Turán number of the one-subdivision of K(3,t) for t at least 16"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+version: "2026-12-23"
+license: Apache-2.0
+repository-code: 'https://github.com/king-tero/subdivision-k3t-sixteen'
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "The Turán number of the one-subdivision of K(3,t) for t at least 16"
+  year: 2026
+  month: 12
