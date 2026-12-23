@@ -24,7 +24,27 @@ The driver compares each program's output with the corresponding JSON file in [c
 - `sixteen.py` reads all six strings in the certificate from `sixteen.tex`, checks the field and the 45 intermediaries, examines all base triples over the field of order seven and tests a failure in characteristic 67.
 - `cliques.py` checks the subdivided complete graph for both roots of the relevant quadratic over each prime field of order at most 101 with $p\equiv1\pmod4$.
 
-The proofs of the asymptotic results are in the paper. The programs check finite instances and arithmetic. There is no proof-assistant formalization.
+The proofs of the asymptotic results are in the paper, and the `lean/` directory contains a complete Lean 4.34.1 (`TCB-0`) formalization (added in v2; `sixteen.tex` and `sixteen.pdf` retain the unchanged v1 manuscript text, whose Section 6 sentence predates the addition of `lean/`).
+
+## Lean 4 formalization (`lean/`)
+
+The directory [lean/](lean/) formalizes the paper's results in Lean 4.34.1 against pinned Mathlib `v4.34.1` (`autoImplicit = false`, `warningAsError = true`), with zero `sorry`, zero `axiom`, zero `native_decide`, and only the three standard axioms `[propext, Classical.choice, Quot.sound]`:
+
+- `Sixteen/Defs.lean` — faithful definitions of the incidence graph `incGraph`, one-subdivisions `SubdivK` and `SubdivClique`, non-induced `IsHFree`, `extremalNumber`, `IsPossibleCentre`, `IsAdmissible`, and `clearedEval`.
+- `Sixteen/Graph.lean` — vertex/edge counts (`2q³`, `q⁴`), part-swap isomorphism `incGraph_swap`, reduction from possible centres to admissible solutions, `−1` nonsquare in `𝔽_{7^(2m+1)}`, and the scaling bound from `n ≥ 686`.
+- `Sixteen/Sylvester.lean` & `Sixteen/Fifteen.lean` — elementary Sylvester-resultant elimination and weighted specialization at infinity (proving `≤ 15` directly without Bézout's theorem `[LR]`), yielding finiteness and Zariski isolation over `AlgebraicClosure k` (Proposition 2) and the `≤ 15` centre bound over `k` (Proposition 3).
+- `Sixteen/Sharpness.lean` — Proposition 4 (`split_quadratic`: subdivided clique `K'_q` when `−1` is a square), kernel-verified irreducibility of the degree-15 certificate polynomial `certF` and embedding of `K'_{3,15}` in `incGraph k` for every `|k| = 7^(15h)` (`h ≥ 1`, in particular odd `h`), plus the Section 6 `𝔽₆₇` example `K'_{3,17}` (`incGraph_f67_contains_17`).
+- `Sixteen/Main.lean` — top-level endpoints: `Sixteen.proposition_isolation` (Prop. 2), `Sixteen.proposition_fifteen` (Prop. 3), `Sixteen.incGraph_free_subdivK_odd_pow_seven`, `Sixteen.theorem_main_lower` & `Sixteen.theorem_main_lower_nat` (explicit lower bound `ex(n, K'_{3,t}) > 49⁻⁴ · 2⁻⁴/³ · n⁴/³` of Theorem 1 for `t ≥ 16, n ≥ 686`; the matching upper bound `O_t(n^{4/3})` is cited from Conlon–Lee–Janzer `[CJL, Theorem 1.8]`), `Sixteen.theorem_attainment` (Sec. 5), `Sixteen.proposition_clique` (Prop. 4), and `Sixteen.example_f67_seventeen` (Sec. 6).
+- `Checks.lean` — included in `defaultTargets`; enforces `#guard_msgs in #print axioms` on all 18 exported theorems.
+
+To rebuild and verify with Lean 4.34.1 (`elan`):
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env leanchecker --fresh Sixteen
+```
 
 ## Build the paper
 
