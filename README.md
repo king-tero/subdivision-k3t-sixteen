@@ -1,6 +1,8 @@
 # The Turán number of the one-subdivision of K(3,t) for t at least 16
 
-[Bernardo Quintero](https://orcid.org/0009-0001-4667-150X) · 23 December 2026
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25580589.svg)](https://doi.org/10.5281/zenodo.25580589)
+
+**Bernardo Quintero** · [ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X) · **DOI:** [`10.5281/zenodo.25580589`](https://doi.org/10.5281/zenodo.25580589) · **certXiv:** [certxiv:2612.00180](https://certxiv.org/abs/certxiv:2612.00180) · 23 December 2026
 
 [Read the paper](sixteen.pdf) · [LaTeX source](sixteen.tex) · [Cite this work](CITATION.cff) · [Repository](https://github.com/king-tero/subdivision-k3t-sixteen)
 
